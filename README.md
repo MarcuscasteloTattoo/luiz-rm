@@ -12,4 +12,5 @@ O site fica em `https://marcuscastelotattoo.github.io/luiz-rm/`.
 - `webhookUrl`: link do webhook (Make, Zapier, n8n…). Vazio = não envia.
   Cada envio chega com os campos separados: `data`, `hora`, `nome`, `telefone`, `whatsapp`,
   `quando_tatuar`, `ideia_tatuagem`, `idioma`, `origem` (data e hora no horário de Brasília).
+- `googleAvaliar`: link direto para avaliar o Luiz no Google (Perfil da Empresa → "Pedir avaliações"). Vazio = abre a busca do Google.
 - `estilos`, `portfolio`, `avaliacoes`: fotos e textos (imagens em `assets/`, com versões `-480` e `-360`).

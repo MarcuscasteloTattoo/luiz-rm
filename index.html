@@ -431,7 +431,7 @@ footer .small-muted { font-size: .68rem; }
         </div>
       </div>
       <div class="reviews-foot">
-        <a class="link-accent" href="https://www.google.com/search?q=Luiz+RM+Tattoo+Florian%C3%B3polis" target="_blank" rel="noopener noreferrer"><span data-t="avLink">Ver avaliações no Google</span> <svg class="icon"><use href="#i-ext"/></svg></a>
+        <a class="btn" id="google-avaliar" href="https://www.google.com/search?q=Luiz+RM+Tattoo+Florian%C3%B3polis" target="_blank" rel="noopener noreferrer"><svg class="icon" style="color:#fbbc04"><use href="#i-star"/></svg><span data-t="avLink">Avaliar o Luiz no Google</span></a>
       </div>
     </div>
   </section>
@@ -529,6 +529,9 @@ const site = {
     { src: "assets/tatuagem-ornamental-perna-luiz-rm.webp", alt: "Tatuagem ornamental na panturrilha com mandala, feita por Luiz RM" },
   ],
   /* Avaliações do Google: { nome, tempo, avatar, texto, foto, fotoAlt }. Vazio = seção oculta. */
+  /* Link direto para o cliente AVALIAR o Luiz no Google (Perfil da Empresa → "Pedir avaliações" → copiar link,
+     algo como https://g.page/r/XXXX/review). Vazio = abre a busca do Google pelo perfil do Luiz. */
+  googleAvaliar: "",
   avaliacoes: [
     { nome: "Gustavo Vieira", tempo: "há um ano", texto: "Esse mano Luiz é muito caprichoso, adorei meu fechamento de braço 🔥👏🏽🔥👏🏽🔥\nGRATIDÃO IRMÃO 🤜🏽🤛🏽", foto: "assets/avaliacao-gustavo-vieira-braco-fechado-geometria.webp", fotoAlt: "Fechamento de braço e peito em geometria com mandalas e pontilhismo, feito por Luiz RM" },
     { nome: "Rafael Bento", tempo: "há um ano", texto: "Sem dúvidas um excelente profissional na arte da tattoo, muito feliz com o resultado dos trampos que realizei com o mano @luizrmtattoo\nTmjj meu irmão e até a próxima tattoo.", foto: "assets/avaliacao-rafael-bento-braco-fechado-mandala.webp", fotoAlt: "Braço fechado com mandalas, estrelas e listras em pontilhismo, feito por Luiz RM" },
@@ -538,6 +541,7 @@ const site = {
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
+if (site.googleAvaliar) document.getElementById("google-avaliar").href = site.googleAvaliar;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 /* Desenhos em traço fino para os espaços reservados (até as fotos voltarem) */
@@ -859,7 +863,7 @@ const I18N = {
       avLead: "See what clients say after getting tattooed by Luiz.",
       avNota: "5.0",
       avTotal: "on Google",
-      avLink: "See reviews on Google",
+      avLink: "Review Luiz on Google",
       orcTitulo: "How much does a tattoo with Luiz cost?",
       orcTexto: "The price depends on the <strong style=\"color:var(--foreground);font-weight:600\">size</strong>, the <strong style=\"color:var(--foreground);font-weight:600\">body placement</strong> and the complexity of the design.",
       orcSub: "Fill in below and talk to Luiz on WhatsApp",
@@ -943,7 +947,7 @@ const I18N = {
       avLead: "Mira lo que cuentan los clientes después de tatuarse con Luiz.",
       avNota: "5,0",
       avTotal: "en Google",
-      avLink: "Ver reseñas en Google",
+      avLink: "Calificar a Luiz en Google",
       orcTitulo: "¿Cuánto cuesta un tatuaje con Luiz?",
       orcTexto: "El precio depende del <strong style=\"color:var(--foreground);font-weight:600\">tamaño</strong>, de la <strong style=\"color:var(--foreground);font-weight:600\">zona del cuerpo</strong> y de la complejidad del diseño.",
       orcSub: "Completa abajo y habla con Luiz por WhatsApp",
