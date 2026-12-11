@@ -349,6 +349,14 @@ footer .small-muted { font-size: .68rem; }
 <meta property="og:image" content="assets/luiz-rm-tattoo-banner.webp">
 <meta property="og:image:alt" content="Luiz RM, tatuador especialista em pontilhismo e geometria">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Meta Pixel (ID 387367750770193) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '387367750770193');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=387367750770193&ev=PageView&noscript=1"></noscript>
+<!-- Fim do Meta Pixel -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -835,15 +843,15 @@ const FORM_TXT = {
        para o WhatsApp. Não envia nome, telefone nem ideia; só o prazo escolhido. */
     const temPixel = typeof window.fbq === "function";
     if (temPixel) window.fbq("track", "Lead", { content_name: "Formulário de orçamento", quando_tatuar: q });
-    /* leva direto para o WhatsApp (na mesma aba), com uma pausa curta para o Pixel registrar a conversão.
-       Dentro de uma moldura (pré-visualização), abre em nova aba. */
-    /* abre o WhatsApp no mesmo clique, sem pausa: um link de verdade clicado na hora
-       (dentro da pré-visualização do Claude abre em nova aba; no site publicado, na mesma aba) */
+    /* abre o WhatsApp com um link de verdade (dentro da pré-visualização do Claude, em nova aba; no site
+       publicado, na mesma aba). No site publicado, com o Pixel ativo, espera 0,3 s para o evento Lead sair. */
     const dentroDeMoldura = window.top !== window.self;
     const a = document.createElement("a");
     a.href = url; a.rel = "noopener noreferrer";
     if (dentroDeMoldura) a.target = "_blank";
-    document.body.appendChild(a); a.click(); a.remove();
+    document.body.appendChild(a);
+    const ir = () => { a.click(); a.remove(); };
+    if (temPixel && !dentroDeMoldura) setTimeout(ir, 300); else ir();
     enviando = true; setTimeout(() => { enviando = false; }, 1500);
   });
 })();
