@@ -10,7 +10,7 @@
 <meta name="author" content="Luiz RM Tattoo">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TattooParlor", "name": "Luiz RM Tattoo", "alternateName": "Luiz RM", "description": "Tatuagem em pontilhismo, geometria e mandalas com o tatuador Luiz RM, no Jardim Atlântico, Florianópolis.", "founder": {"@type": "Person", "name": "Luiz", "alternateName": "Luiz RM", "jobTitle": "Tatuador"}, "telephone": "+55 48 99629-0617", "address": {"@type": "PostalAddress", "streetAddress": "R. Elesbão Pinto da Luz, 85 - Sl 407 - Jardim Atlântico", "addressLocality": "Florianópolis", "addressRegion": "SC", "postalCode": "88095-500", "addressCountry": "BR"}, "image": "assets/luiz-rm-tattoo-banner.webp", "sameAs": ["https://www.instagram.com/luizrm.tattoo/"], "knowsAbout": ["Pontilhismo", "Tatuagem geométrica", "Tatuagem ornamental", "Mandalas", "Blackwork", "Geometria", "Fechamento de perna", "Fechamento de braço"]}</script>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preload" as="image" href="assets/luiz-rm-tattoo-banner.webp" imagesrcset="assets/luiz-rm-tattoo-banner-420.webp 420w, assets/luiz-rm-tattoo-banner.webp 486w, assets/luiz-rm-tattoo-banner-1080.webp 1080w" imagesizes="(min-width: 900px) 62vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/luiz-rm-tattoo-banner.webp" imagesrcset="assets/luiz-rm-tattoo-banner-420.webp 420w, assets/luiz-rm-tattoo-banner.webp 486w, assets/luiz-rm-tattoo-banner-640.webp 640w, assets/luiz-rm-tattoo-banner-768.webp 768w, assets/luiz-rm-tattoo-banner-1080.webp 1080w" imagesizes="(min-width: 900px) 62vw, 100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500;600&display=swap">
@@ -351,7 +351,12 @@ footer .small-muted { font-size: .68rem; }
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- Meta Pixel (ID 387367750770193) -->
 <script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+/* Carregamento adiado: a fila do fbq existe desde já (PageView e Lead nunca se perdem), mas o script do
+   Facebook só baixa depois que a página terminou de carregar, para não atrasar o banner. */
+!function(f,b,e,v,n){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+var feito=0;f.carregarPixel=function(){if(feito)return;feito=1;var t=b.createElement(e);t.async=!0;t.src=v;b.head.appendChild(t)};
+f.addEventListener('load',function(){setTimeout(f.carregarPixel,2500)});
+['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){f.addEventListener(ev,f.carregarPixel,{once:true,passive:true})})}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '387367750770193');
 fbq('track', 'PageView');
 </script>
@@ -378,7 +383,7 @@ fbq('track', 'PageView');
     <button type="button" data-lang="en" aria-pressed="false" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="1.54" width="30" height="1.54"/><rect y="4.62" width="30" height="1.54"/><rect y="7.69" width="30" height="1.54"/><rect y="10.77" width="30" height="1.54"/><rect y="13.85" width="30" height="1.54"/><rect y="16.92" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="2" cy="1.8" r=".55"/><circle cx="6" cy="1.8" r=".55"/><circle cx="10" cy="1.8" r=".55"/><circle cx="4" cy="4" r=".55"/><circle cx="8" cy="4" r=".55"/><circle cx="2" cy="6.2" r=".55"/><circle cx="6" cy="6.2" r=".55"/><circle cx="10" cy="6.2" r=".55"/><circle cx="4" cy="8.4" r=".55"/><circle cx="8" cy="8.4" r=".55"/></g></svg>EN</button>
     <button type="button" data-lang="es" aria-pressed="false" title="Español (Argentina)"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#74ACDF"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><g fill="#F6B40E" stroke="#85340A" stroke-width=".25"><circle cx="15" cy="10" r="1.9"/><path d="M15 6.9v1.1M15 12v1.1M11.9 10H13M17 10h1.1M12.8 7.8l.8.8M16.4 11.4l.8.8M12.8 12.2l.8-.8M16.4 8.6l.8-.8" fill="none" stroke="#F6B40E" stroke-width=".6"/></g></svg>ES</button>
   </nav>
-  <img src="assets/luiz-rm-tattoo-banner.webp" srcset="assets/luiz-rm-tattoo-banner-420.webp 420w, assets/luiz-rm-tattoo-banner.webp 486w, assets/luiz-rm-tattoo-banner-1080.webp 1080w" sizes="(min-width: 900px) 62vw, 100vw" width="486" height="608" alt="Luiz RM tatuando o pé de um cliente no estúdio, com a cidade iluminada ao fundo" data-ta="alt:heroAlt" fetchpriority="high" decoding="async">
+  <img src="assets/luiz-rm-tattoo-banner.webp" srcset="assets/luiz-rm-tattoo-banner-420.webp 420w, assets/luiz-rm-tattoo-banner.webp 486w, assets/luiz-rm-tattoo-banner-640.webp 640w, assets/luiz-rm-tattoo-banner-768.webp 768w, assets/luiz-rm-tattoo-banner-1080.webp 1080w" sizes="(min-width: 900px) 62vw, 100vw" width="486" height="608" alt="Luiz RM tatuando o pé de um cliente no estúdio, com a cidade iluminada ao fundo" data-ta="alt:heroAlt" fetchpriority="high" decoding="async">
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <h1 data-t="h1"><span class="h1-name">Luiz RM</span><span class="h1-city">Pontilhismo e geometria</span></h1>
@@ -842,6 +847,7 @@ const FORM_TXT = {
     /* Meta Pixel: evento de conversão (Lead) só quando o formulário passou na validação, logo antes de ir
        para o WhatsApp. Não envia nome, telefone nem ideia; só o prazo escolhido. */
     const temPixel = typeof window.fbq === "function";
+    if (window.carregarPixel) window.carregarPixel();
     if (temPixel) window.fbq("track", "Lead", { content_name: "Formulário de orçamento", quando_tatuar: q });
     /* abre o WhatsApp com um link de verdade (dentro da pré-visualização do Claude, em nova aba; no site
        publicado, na mesma aba). No site publicado, com o Pixel ativo, espera 0,3 s para o evento Lead sair. */
